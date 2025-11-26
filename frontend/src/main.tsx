@@ -5,6 +5,8 @@ import { BrowserRouter } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import { SocketProvider } from "./components/SocketProvider.tsx";
 import { ErrorBoundry } from "./global/ErrorBoundry.tsx";
+import { store } from "./redux-store/store.ts";
+import { Provider } from "react-redux";
 // import Test from "./global/Test.tsx";
 
 createRoot(document.getElementById("root")!).render(
@@ -23,7 +25,9 @@ createRoot(document.getElementById("root")!).render(
     />
     <SocketProvider>
       <ErrorBoundry>
-        <App />
+        <Provider store={store}>
+          <App />
+        </Provider>
       </ErrorBoundry>
     </SocketProvider>
   </BrowserRouter>

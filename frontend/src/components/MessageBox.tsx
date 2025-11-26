@@ -3,6 +3,8 @@ import type { IMessage } from "../interfaces/IMessage";
 import { IoIosSend } from "react-icons/io";
 import axios from "axios";
 import { toast } from "react-toastify";
+import type { RootState } from "../redux-store/store";
+import { useSelector } from "react-redux";
 
 const MessageBox = ({
   message,
@@ -11,6 +13,7 @@ const MessageBox = ({
   message: IMessage[];
   currentReceiver: string;
 }) => {
+  const theme = useSelector((state: RootState) => state.changeMode.theme);
   const [text, setText] = useState<string>("");
   const scroll = useRef<HTMLParagraphElement>(null);
   const handleClick = async () => {
@@ -48,8 +51,12 @@ const MessageBox = ({
             key={i._id}
             className={
               i.sender === currentReceiver
-                ? " bg-blue-500/30 ml-5 rounded-2xl my-9  w-[30%] px-5 py-3  text-black text-[16px] font-bold "
-                : "translate-x-233  bg-violet-500/30 ml-3  rounded-2xl my-9 w-[30%] px-5  py-3 text-black text-[16px] font-bold "
+                ? ` ${
+                    theme === "light" ? "bg-blue-500/30" : "bg-[#919191] "
+                  } ml-5 rounded-2xl my-9  w-[30%] px-5 py-3  text-black text-[16px] font-bold `
+                : `translate-x-233  ${
+                    theme === "light" ? "bg-violet-500/30" : "bg-[#2b010175] "
+                  } ml-3  rounded-2xl my-9 w-[30%] px-5  py-3 text-black text-[16px] font-bold `
             }
             ref={scroll}
           >
@@ -69,7 +76,7 @@ const MessageBox = ({
           }}
         />
         <IoIosSend
-          color="blue"
+          color={theme === "light" ? "blue" : "black"}
           size={40}
           className="ml-7 text-center -translate-y-2  cursor-pointer hover:scale-130"
           onClick={handleClick}

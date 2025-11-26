@@ -7,6 +7,11 @@ import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { darkMode, lightMode } from "../redux-store/store-slice/ThemeSlice";
+import { FaMoon } from "react-icons/fa6";
+import { LuSun } from "react-icons/lu";
+import type { RootState } from "../redux-store/store";
+import { useDispatch, useSelector } from "react-redux";
 const updateSchema = z.object({
   email: z.string().refine((val) => val.includes("@gmail.com"), {
     message: "Invalid Email.",
@@ -33,6 +38,8 @@ const updateSchema = z.object({
     ),
 });
 const UpdateAccount = (): JSX.Element => {
+  const theme = useSelector((state: RootState) => state.changeMode.theme);
+  const dispatch = useDispatch();
   const {
     register,
     handleSubmit,
@@ -59,7 +66,11 @@ const UpdateAccount = (): JSX.Element => {
   };
 
   return (
-    <div className=" fixed top-0 h-screen w-screen bg-blue-800 flex justify-center items-center ">
+    <div
+      className={` fixed top-0 h-screen w-screen ${
+        theme === "light" ? "bg-blue-800" : "bg-black"
+      } flex justify-center items-center `}
+    >
       <form
         onSubmit={handleSubmit(submitHandler)}
         className={
@@ -68,7 +79,11 @@ const UpdateAccount = (): JSX.Element => {
             : "bg-white h-[50vh] w-1/4 shadow-md shadow-blue-800 rounded-2xl flex flex-col items-center "
         }
       >
-        <p className="text-3xl cursive text-blue-600 font-bold text-center mt-8">
+        <p
+          className={`text-3xl cursive ${
+            theme === "light" ? "text-blue-600" : "text-black"
+          } font-bold text-center mt-8`}
+        >
           Update Account
         </p>
         <div
@@ -82,7 +97,9 @@ const UpdateAccount = (): JSX.Element => {
             className={
               errors.email
                 ? "w-[80%] h-[15%] pl-2 border border-red-600 rounded font-bold"
-                : "w-[80%] h-[15%] pl-2 border border-blue-600 rounded font-bold"
+                : `w-[80%] h-[15%] pl-2 border ${
+                    theme === "light" ? "border-blue-600 " : "border-black "
+                  }rounded font-bold`
             }
             placeholder="Email"
             {...register("email")}
@@ -96,7 +113,9 @@ const UpdateAccount = (): JSX.Element => {
             className={
               errors.oldPassword
                 ? "w-[80%] h-[15%] pl-2 border border-red-600 rounded font-bold"
-                : "w-[80%] h-[15%] pl-2 border border-blue-600 rounded font-bold"
+                : `w-[80%] h-[15%] pl-2 border ${
+                    theme === "light" ? "border-blue-600 " : "border-black "
+                  }rounded font-bold`
             }
             type="password"
             placeholder="Old Password"
@@ -111,7 +130,9 @@ const UpdateAccount = (): JSX.Element => {
             className={
               errors.newPassword
                 ? "w-[80%] h-[15%] pl-2 border border-red-600 rounded font-bold"
-                : "w-[80%] h-[15%] pl-2 border border-blue-600 rounded font-bold"
+                : `w-[80%] h-[15%] pl-2 border ${
+                    theme === "light" ? "border-blue-600 " : "border-black "
+                  }rounded font-bold`
             }
             type="password"
             placeholder="New Password"
@@ -128,7 +149,11 @@ const UpdateAccount = (): JSX.Element => {
           className={
             errors.email || errors.newPassword || errors.oldPassword
               ? "border  border-blue-600 hover:bg-blue-900   bg-blue-600 text-white px-5 py-2 font-bold cursor-pointer"
-              : "border  border-blue-600 hover:bg-blue-900  -translate-y-12 bg-blue-600 text-white px-5 py-2 font-bold cursor-pointer"
+              : ` border -translate-y-12  ${
+                  theme === "light"
+                    ? "border-blue-600 hover:bg-blue-900   bg-blue-600"
+                    : " hover:bg-black/90   bg-black"
+                } text-white px-5 py-2 font-bold cursor-pointer`
           }
           type="submit"
         >
@@ -136,11 +161,28 @@ const UpdateAccount = (): JSX.Element => {
         </button>
       </form>
       <GiFastBackwardButton
-        color="blue"
+        color={theme === "light" ? "blue" : "black"}
         size={60}
         className="p-4 absolute top-20 right-32 rounded-4xl bg-white cursor-pointer animate-bounce"
         onClick={() => navigate("/")}
       />
+      {theme === "light" ? (
+        <div
+          onClick={() => dispatch(darkMode())}
+          className="p-4 absolute top-20 left-32 rounded-4xl text-3xl flex justify-center items-center space-x-2 bg-white cursor-pointer"
+        >
+          <FaMoon color="black" />
+          <p className="text-sm font-bold">Dark</p>
+        </div>
+      ) : (
+        <div
+          onClick={() => dispatch(lightMode())}
+          className="p-4 absolute top-20 left-32 rounded-4xl flex justify-center items-center space-x-2  text-3xl bg-white cursor-pointer"
+        >
+          <LuSun color="blue" />
+          <p className="text-sm font-bold text-blue-600">Light</p>
+        </div>
+      )}
     </div>
   );
 };
