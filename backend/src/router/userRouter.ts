@@ -13,6 +13,6 @@ userRouter.post("/create", createUser);
 userRouter.post("/login", loginUser);
 userRouter.patch("/update", updatePassword);
 userRouter.delete("/delete", authMiddleware, deleteUser);
-// userRouter.get("/", authMiddleware, allUser);
-userRouter.get("/", allUser);
+userRouter.get("/", authMiddleware, allUser);
+// userRouter.get("/", allUser);
 export default userRouter;

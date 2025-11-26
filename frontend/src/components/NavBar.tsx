@@ -16,6 +16,7 @@ const NavBar = () => {
   const logoutHandler = (): void => {
     if (localStorage.getItem("token")) {
       localStorage.removeItem("token");
+      localStorage.removeItem("theme");
       toast.success("logout successfully.");
       store?.socket?.disconnect();
       store?.setSocket(null);
@@ -30,9 +31,9 @@ const NavBar = () => {
           color={theme === "light" ? "blue" : "black"}
         ></IoChatbubbles>
         <p
-          className={`cursive ${
-            theme === "light" ? "text-blue-600" : "text-black"
-          } text-2xl font-bold`}
+          className={`cursive 
+           text-blue-600 dark:text-black
+          text-2xl font-bold`}
         >
           Convo
         </p>
@@ -40,11 +41,11 @@ const NavBar = () => {
       <div>
         <button
           onClick={logoutHandler}
-          className={`px-6 py-2 ${
-            theme === "light"
-              ? "bg-blue-600 hover:bg-blue-800"
-              : "bg-black hover:bg-black/90"
-          } translate-x-60 text-white font-bold cursor-pointer `}
+          className={`px-6 py-2 
+           
+             bg-blue-600 hover:bg-blue-800
+              dark:bg-black dark:hover:bg-black/90
+           translate-x-60 text-white font-bold cursor-pointer `}
         >
           LogOut
         </button>
@@ -56,11 +57,8 @@ const NavBar = () => {
               dispatch(lightMode());
             }
           }}
-          className={
-            theme === "light"
-              ? "px-6 py-2 border border-blue-700  text-blue-600 font-bold cursor-pointer hover:text-white hover:bg-blue-800"
-              : "px-6 py-2 border  text-black font-bold cursor-pointer hover:text-white hover:bg-black"
-          }
+          className="
+             px-6 py-2 border border-blue-700 dark:border-black dark:text-black  text-blue-600 dark:hover:text-white dark:hover:bg-black font-bold cursor-pointer hover:text-white hover:bg-blue-800"
         >
           {theme === "light" ? (
             <p className="flex justify-center items-center">

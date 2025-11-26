@@ -7,8 +7,8 @@ import type { IMessage } from "../interfaces/IMessage";
 import MessageBox from "../components/MessageBox";
 import { useSocket } from "../components/SocketProvider";
 import { toast } from "react-toastify";
-import type { RootState } from "../redux-store/store";
-import { useSelector } from "react-redux";
+// import type { RootState } from "../redux-store/store";
+// import { useSelector } from "react-redux";
 import useFetch from "../customHook/useFetch";
 
 const ChatPage = (): JSX.Element => {
@@ -18,7 +18,7 @@ const ChatPage = (): JSX.Element => {
   const [active, setActive] = useState<string>("");
   const [messages, setMessages] = useState<IMessage[]>([]);
   const store = useSocket();
-  const theme = useSelector((state: RootState) => state.changeMode.theme);
+  // const theme = useSelector((state: RootState) => state.changeMode.theme);
   const { data, loading, error } = useFetch<Ilogin[]>({
     url: "http://localhost:4000/api/user",
     method: "GET",
@@ -81,9 +81,9 @@ const ChatPage = (): JSX.Element => {
         <div className="flex fixed top-27 left-4 h-[86vh] w-screen ">
           <div className="flex  flex-col bg-black/10 w-[25%] shadow-md space-y-5 rounded-md overflow-y-auto">
             <p
-              className={`text-center fixed w-[24.2%] ${
-                theme === "light" ? "bg-blue-600" : "bg-black"
-              }   cursive text-white font-extrabold text-2xl py-5`}
+              className={`text-center fixed w-[24.2%] 
+                bg-blue-600 dark:bg-black
+                 cursive text-white font-extrabold text-2xl py-5`}
             >
               All Users
             </p>

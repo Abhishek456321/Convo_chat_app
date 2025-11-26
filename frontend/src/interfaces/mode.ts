@@ -1,3 +1,3 @@
 export interface mode {
-  theme: string;
+  theme: string | null;
 }

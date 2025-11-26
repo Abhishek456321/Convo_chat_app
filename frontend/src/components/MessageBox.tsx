@@ -51,12 +51,11 @@ const MessageBox = ({
             key={i._id}
             className={
               i.sender === currentReceiver
-                ? ` ${
-                    theme === "light" ? "bg-blue-500/30" : "bg-[#919191] "
-                  } ml-5 rounded-2xl my-9  w-[30%] px-5 py-3  text-black text-[16px] font-bold `
-                : `translate-x-233  ${
-                    theme === "light" ? "bg-violet-500/30" : "bg-[#2b010175] "
-                  } ml-3  rounded-2xl my-9 w-[30%] px-5  py-3 text-black text-[16px] font-bold `
+                ? `bg-blue-500/30 dark:bg-[#919191] "
+                   ml-5 rounded-2xl my-9  w-[30%] px-5 py-3  text-black text-[16px] font-bold `
+                : `translate-x-233  
+                    bg-violet-500/30 dark:bg-[#2b010175] 
+                   ml-3  rounded-2xl my-9 w-[30%] px-5  py-3 text-black text-[16px] font-bold `
             }
             ref={scroll}
           >

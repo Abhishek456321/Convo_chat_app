@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import type { mode } from "../../interfaces/mode";
 
 const initialState: mode = {
-  theme: "light",
+  theme: localStorage.getItem("theme") || "light",
 };
 export const themeSlice = createSlice({
   name: "changeMode",

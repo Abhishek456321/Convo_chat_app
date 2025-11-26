@@ -67,22 +67,22 @@ const UpdateAccount = (): JSX.Element => {
 
   return (
     <div
-      className={` fixed top-0 h-screen w-screen ${
-        theme === "light" ? "bg-blue-800" : "bg-black"
-      } flex justify-center items-center `}
+      className={` fixed top-0 h-screen w-screen 
+        bg-blue-800 dark:bg-black
+     flex justify-center items-center `}
     >
       <form
         onSubmit={handleSubmit(submitHandler)}
         className={
           errors.email || errors.newPassword || errors.oldPassword
-            ? "bg-white h-[60vh] w-1/4 shadow-md shadow-blue-800 rounded-2xl flex flex-col items-center"
-            : "bg-white h-[50vh] w-1/4 shadow-md shadow-blue-800 rounded-2xl flex flex-col items-center "
+            ? "bg-white h-[60vh] w-1/4 shadow-md shadow-blue-800 dark:shadow-black rounded-2xl flex flex-col items-center"
+            : "bg-white h-[50vh] w-1/4 shadow-md shadow-blue-800 dark:shadow-black rounded-2xl flex flex-col items-center "
         }
       >
         <p
-          className={`text-3xl cursive ${
-            theme === "light" ? "text-blue-600" : "text-black"
-          } font-bold text-center mt-8`}
+          className={`text-3xl cursive 
+          text-blue-600 dark:text-black
+           font-bold text-center mt-8`}
         >
           Update Account
         </p>
@@ -97,9 +97,9 @@ const UpdateAccount = (): JSX.Element => {
             className={
               errors.email
                 ? "w-[80%] h-[15%] pl-2 border border-red-600 rounded font-bold"
-                : `w-[80%] h-[15%] pl-2 border ${
-                    theme === "light" ? "border-blue-600 " : "border-black "
-                  }rounded font-bold`
+                : `w-[80%] h-[15%] pl-2 border 
+                   border-blue-600 dark:border-black 
+                  rounded font-bold`
             }
             placeholder="Email"
             {...register("email")}
@@ -113,9 +113,9 @@ const UpdateAccount = (): JSX.Element => {
             className={
               errors.oldPassword
                 ? "w-[80%] h-[15%] pl-2 border border-red-600 rounded font-bold"
-                : `w-[80%] h-[15%] pl-2 border ${
-                    theme === "light" ? "border-blue-600 " : "border-black "
-                  }rounded font-bold`
+                : `w-[80%] h-[15%] pl-2 border 
+                    border-blue-600 dark:border-black 
+                  rounded font-bold`
             }
             type="password"
             placeholder="Old Password"
@@ -130,9 +130,9 @@ const UpdateAccount = (): JSX.Element => {
             className={
               errors.newPassword
                 ? "w-[80%] h-[15%] pl-2 border border-red-600 rounded font-bold"
-                : `w-[80%] h-[15%] pl-2 border ${
-                    theme === "light" ? "border-blue-600 " : "border-black "
-                  }rounded font-bold`
+                : `w-[80%] h-[15%] pl-2 border 
+                   border-blue-600  dark:border-black 
+                  rounded font-bold`
             }
             type="password"
             placeholder="New Password"
@@ -148,12 +148,12 @@ const UpdateAccount = (): JSX.Element => {
         <button
           className={
             errors.email || errors.newPassword || errors.oldPassword
-              ? "border  border-blue-600 hover:bg-blue-900   bg-blue-600 text-white px-5 py-2 font-bold cursor-pointer"
-              : ` border -translate-y-12  ${
-                  theme === "light"
-                    ? "border-blue-600 hover:bg-blue-900   bg-blue-600"
-                    : " hover:bg-black/90   bg-black"
-                } text-white px-5 py-2 font-bold cursor-pointer`
+              ? "border  border-blue-600 dark:border-black hover:bg-blue-900   bg-blue-600 text-white px-5 py-2 font-bold cursor-pointer"
+              : ` border -translate-y-12  
+                  
+                   border-blue-600 dark:border-black hover:bg-blue-900   bg-blue-600
+                   dark:hover:bg-black/90   dark:bg-black
+                 text-white px-5 py-2 font-bold cursor-pointer`
           }
           type="submit"
         >
