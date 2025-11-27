@@ -56,6 +56,9 @@ export const getMessage = async (
     if (messages[0]) {
       res.json({ success: true, data: messages });
       return;
+    } else {
+      res.json({ success: true, data: messages });
+      return;
     }
   } catch (error) {
     res.json({ success: false, message: "server/db error." });

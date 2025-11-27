@@ -14,6 +14,7 @@ import { LuSun } from "react-icons/lu";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../redux-store/store";
 import { darkMode, lightMode } from "../redux-store/store-slice/ThemeSlice";
+import { FaGoogle } from "react-icons/fa";
 const loginSchema = z.object({
   email: z
     .string()
@@ -92,7 +93,7 @@ const LoginPage = (): JSX.Element => {
             className={
               errors.email
                 ? "w-[80%] h-[15%] pl-2 border border-red-600 rounded font-bold "
-                : `w-[80%] h-[15%] pl-2 border border-blue-800 dark:border-black rounded font-bold`
+                : `w-[80%] h-[16%] pl-2 border border-blue-800 dark:border-black rounded font-bold`
             }
             placeholder="Email"
             {...register("email")}
@@ -106,7 +107,7 @@ const LoginPage = (): JSX.Element => {
             className={
               errors.password
                 ? "w-[80%] h-[15%] pl-2 border border-red-600 rounded font-bold"
-                : `w-[80%] h-[15%] pl-2 border border-blue-800 dark:border-black rounded font-bold`
+                : `w-[80%] h-[16%] pl-2 border border-blue-800 dark:border-black rounded font-bold`
             }
             type="password"
             placeholder="Password"
@@ -127,7 +128,7 @@ const LoginPage = (): JSX.Element => {
                   border-blue-600 dark:border-black   hover:bg-blue-900 bg-blue-600
                   dark:hover:bg-black/50 dark:bg-black
            text-white px-6 py-2 font-bold cursor-pointer`
-              : `border -translate-y-25 
+              : `border -translate-y-20 
                   
                      border-blue-600 dark:border-black  hover:bg-blue-900 bg-blue-600
                       dark:hover:bg-black/95 dark:bg-black
@@ -137,6 +138,7 @@ const LoginPage = (): JSX.Element => {
         >
           Login
         </button>
+
         <Link
           to="/register"
           className={
@@ -144,13 +146,25 @@ const LoginPage = (): JSX.Element => {
               ? `underline -translate-y-13 cursive  text-[19px] font-bold 
             text-blue-600 dark:text-black
                  cursor-pointer`
-              : `underline -translate-y-18 cursive  text-[19px] font-bold 
+              : `underline -translate-y-15 cursive  text-[19px] font-bold 
                   text-blue-600  dark:text-black
                 cursor-pointer`
           }
         >
           Create Account
         </Link>
+        <a
+          className="px-5 py-2 border flex space-x-3 justify-center items-center font-bold rounded mb-10"
+          href="http://localhost:4000/api/auth/google"
+        >
+          <img src="/google.png" width="20" height="20" />
+          {/* <FaGoogle color="red" /> */}
+          <p className="space-x-1">
+            <span className="text-green-600">Login</span>
+            <span className="text-yellow-600">with</span>
+            <span className="text-blue-600">Google</span>
+          </p>
+        </a>
       </form>
       <TbUserEdit
         color={theme === "light" ? "blue" : "black"}

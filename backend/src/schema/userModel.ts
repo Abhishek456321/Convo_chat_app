@@ -2,6 +2,9 @@ import mongoose, { Model } from "mongoose";
 import { IUser } from "../interface/IUser.js";
 const userSchema = new mongoose.Schema<IUser>(
   {
+    googleId: {
+      type: String,
+    },
     name: {
       type: String,
       required: true,
@@ -12,7 +15,6 @@ const userSchema = new mongoose.Schema<IUser>(
     },
     password: {
       type: String,
-      required: true,
     },
   },
   { timestamps: true }

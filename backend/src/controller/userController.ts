@@ -12,7 +12,7 @@ export const createUser = async (
   res: Response
 ): Promise<void> => {
   const { name, email, password }: IUser = req.body;
-
+  console.log(req);
   try {
     const user: HydratedDocument<IUser> | null = await userModel.findOne({
       email,
@@ -21,13 +21,16 @@ export const createUser = async (
       res.json({ success: false, message: "user already exist." });
       return;
     }
-    if (password.length < 8) {
-      res.json({
-        success: false,
-        message: "password length must be greater or equal to 8.",
-      });
-      return;
+    if (password) {
+      if (password.length < 8) {
+        res.json({
+          success: false,
+          message: "password length must be greater or equal to 8.",
+        });
+        return;
+      }
     }
+
     const u = new userModel({ name, email, password });
     const newUser = await u.save();
     if (newUser) {
