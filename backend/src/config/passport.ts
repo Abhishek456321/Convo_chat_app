@@ -21,7 +21,6 @@ passport.use(
           });
         }
 
-        // Pass user object to callback
         return done(null, user);
       } catch (err) {
         done(err as Error, undefined);

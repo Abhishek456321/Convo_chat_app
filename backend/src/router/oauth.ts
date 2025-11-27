@@ -21,7 +21,6 @@ oauthRoute.get(
       process.env.JWT_SECRET_KEY as string
     );
 
-    // Redirect frontend with token
     res.redirect(
       `http://localhost:5173/chat?token=${token}&id=${req.user._id}`
     );
