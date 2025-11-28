@@ -7,6 +7,7 @@ import type { RootState } from "./redux-store/store";
 import { useSelector } from "react-redux";
 import { useEffect } from "react";
 import Authenticate from "./components/Authenticate";
+import UserPage from "./pages/UserPage";
 
 const App = () => {
   const theme = useSelector((state: RootState) => state.changeMode.theme);
@@ -33,6 +34,14 @@ const App = () => {
           element={
             <Authenticate>
               <ChatPage></ChatPage>
+            </Authenticate>
+          }
+        ></Route>
+        <Route
+          path="/users"
+          element={
+            <Authenticate>
+              <UserPage></UserPage>
             </Authenticate>
           }
         ></Route>

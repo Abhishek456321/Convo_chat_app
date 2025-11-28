@@ -150,17 +150,44 @@ export const deleteUser = async (
 export const allUser = async (req: Request, res: Response): Promise<void> => {
   try {
     const id = req.user?.id;
-    const result = await userModel
-      .find({ _id: { $ne: id } })
-      .select("-password");
-    if (result) {
-      const data = result.map((i) => ({
-        _id: i._id,
-        name: i.name,
-        email: i.email,
-      }));
-      res.json({ success: true, data: data });
-      return;
+    // this is  when query is present in api like page and limit is present ( pagination )
+    if (req.query.page && req.query.limit) {
+      const page = parseInt(req.query.page as string);
+      const limit = parseInt(req.query.limit as string);
+      const skip = (page - 1) * limit;
+      const users = await userModel
+        .find({ _id: { $ne: id } })
+        .skip(skip)
+        .limit(limit)
+        .select("-password");
+      const totalItems = await userModel.countDocuments();
+      if (users) {
+        const data = users.map((i) => ({
+          _id: i._id,
+          name: i.name,
+          email: i.email,
+        }));
+        res.json({
+          success: true,
+          data: data,
+          totalItems: Math.ceil(totalItems / limit),
+        });
+        return;
+      }
+    } else {
+      // this is when all user are needed .....
+      const result = await userModel
+        .find({ _id: { $ne: id } })
+        .select("-password");
+      if (result) {
+        const data = result.map((i) => ({
+          _id: i._id,
+          name: i.name,
+          email: i.email,
+        }));
+        res.json({ success: true, data: data });
+        return;
+      }
     }
   } catch (error) {
     res.json({ success: false, message: "server/db error." });

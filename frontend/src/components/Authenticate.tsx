@@ -5,6 +5,7 @@ import { useSocket } from "./SocketProvider";
 import { io } from "socket.io-client";
 
 const Authenticate = ({ children }: { children: React.ReactNode }) => {
+  const navigate = useNavigate();
   const [query] = useSearchParams();
 
   const store = useSocket();
@@ -22,7 +23,11 @@ const Authenticate = ({ children }: { children: React.ReactNode }) => {
           user: id,
         },
       });
+      query.delete("token");
+      query.delete("id");
       store?.setSocket(socket_io);
+    } else {
+      navigate("/");
     }
   }
 };

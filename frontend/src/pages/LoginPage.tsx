@@ -14,7 +14,7 @@ import { LuSun } from "react-icons/lu";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../redux-store/store";
 import { darkMode, lightMode } from "../redux-store/store-slice/ThemeSlice";
-import { FaGoogle } from "react-icons/fa";
+// import { FaGoogle } from "react-icons/fa";
 const loginSchema = z.object({
   email: z
     .string()
@@ -57,9 +57,8 @@ const LoginPage = (): JSX.Element => {
       );
       if (res.data.success) {
         localStorage.setItem("token", res.data.token);
-
         connectSocket(res.data.id);
-        navigate("/chat");
+        navigate("/users");
         toast.success(res.data.message);
       } else {
         toast.error(res.data.message);

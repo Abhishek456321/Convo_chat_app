@@ -10,14 +10,48 @@ import { toast } from "react-toastify";
 // import type { RootState } from "../redux-store/store";
 // import { useSelector } from "react-redux";
 import useFetch from "../customHook/useFetch";
+import { useSearchParams } from "react-router-dom";
 
 const ChatPage = (): JSX.Element => {
   // const [user, setUser] = useState<Ilogin[]>([]);
+  const [query] = useSearchParams();
+  const mid = query.get("mid");
+
   const [show, setShow] = useState<boolean>(false);
   const [currentReceiver, setCurrentReceiver] = useState("");
   const [active, setActive] = useState<string>("");
   const [messages, setMessages] = useState<IMessage[]>([]);
   const store = useSocket();
+  if (mid) {
+    const fetchMessage = async (mid: string) => {
+      try {
+        const res = await axios.get(
+          `http://localhost:4000/api/message/${mid}`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          }
+        );
+        if (res.data.success) {
+          if (show === false) {
+            setShow(!show);
+          }
+
+          setShow(true);
+          setCurrentReceiver(mid);
+          setActive(mid);
+          setMessages(res.data.data);
+        }
+      } catch (error) {
+        toast.error("error in network request.");
+      }
+    };
+    useEffect(() => {
+      fetchMessage(mid);
+    }, [mid]);
+  }
+
   // const theme = useSelector((state: RootState) => state.changeMode.theme);
   const { data, loading, error } = useFetch<Ilogin[]>({
     url: "http://localhost:4000/api/user",
@@ -64,6 +98,7 @@ const ChatPage = (): JSX.Element => {
       setMessages((prev) => [...prev, msg]);
     });
   }, []);
+
   return (
     <>
       <NavBar></NavBar>

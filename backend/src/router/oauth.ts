@@ -22,7 +22,7 @@ oauthRoute.get(
     );
 
     res.redirect(
-      `http://localhost:5173/chat?token=${token}&id=${req.user._id}`
+      `http://localhost:5173/users?token=${token}&id=${req.user._id}`
     );
   }
 );
