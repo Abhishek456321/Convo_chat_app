@@ -22,7 +22,6 @@ export const authMiddleware = (
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY as string);
 
-    // runtime check
     if (typeof decoded === "object" && decoded !== null && "id" in decoded) {
       req.user = { id: (decoded as JwtWithId).id };
       next();
